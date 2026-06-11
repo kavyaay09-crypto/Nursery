@@ -5,7 +5,7 @@ import logo from './assets/manikanta-logo.svg';
 import plantFallback from './assets/plant-fallback.svg';
 import './styles.css';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3001' : window.location.origin);
 const availabilityOptions = ['All', 'Available', 'Limited Stock', 'Out of Stock'];
 
 function api(path, options = {}) {
@@ -39,6 +39,7 @@ function App() {
   const [adminToken, setAdminToken] = useState(() => localStorage.adminToken || '');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showAdmin, setShowAdmin] = useState(false);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const timer = setTimeout(() => setShowSplash(false), 2600);
@@ -51,10 +52,17 @@ function App() {
 
   const loadPlants = async () => {
     setLoading(true);
-    const params = new URLSearchParams({ search, category, availability });
-    const data = await api(`/api/plants?${params}`);
-    setPlants(data);
-    setLoading(false);
+    setError(null);
+    try {
+      const params = new URLSearchParams({ search, category, availability });
+      const data = await api(`/api/plants?${params}`);
+      setPlants(data);
+    } catch (err) {
+      console.error('Failed to load plants:', err);
+      setError('Unable to load our plant collection. Please check your connection.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -63,12 +71,16 @@ function App() {
   }, [search, category, availability]);
 
   const reloadReviews = async () => {
-    const data = await api('/api/reviews');
-    setReviews(data);
+    try {
+      const data = await api('/api/reviews');
+      setReviews(data);
+    } catch (err) {
+      console.error('Failed to load reviews:', err);
+    }
   };
 
   useEffect(() => {
-    api('/api/config').then(setConfig);
+    api('/api/config').then(setConfig).catch(err => console.error('Failed to load config:', err));
     reloadReviews();
   }, []);
 
@@ -78,7 +90,7 @@ function App() {
     const message = encodeURIComponent(
       `Hello, I am interested in ${plant.name} from Manikanta Nursery. Please share more details.`
     );
-    window.open(`https://wa.me/8147109918?text=${message}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/${config.whatsappNumber || '918147109918'}?text=${message}`, '_blank', 'noopener,noreferrer');
   };
 
   const toggleWishlist = (plantId) => {
@@ -131,6 +143,12 @@ function App() {
           />
         )}
         <Contact />
+        {error && (
+          <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-2xl bg-red-50 px-6 py-4 text-center font-bold text-red-700 shadow-xl border border-red-100 flex items-center gap-3">
+            <span>⚠️</span> {error}
+            <button onClick={() => loadPlants()} className="ml-4 rounded-full bg-red-700 px-4 py-1 text-white text-xs">Retry</button>
+          </div>
+        )}
       </main>
       <Footer />
     </div>

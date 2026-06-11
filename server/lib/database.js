@@ -10,10 +10,10 @@ export async function connectDatabase() {
   }
 
   try {
-    await mongoose.connect(uri, { serverSelectionTimeoutMS: 2500 });
+    await mongoose.connect(uri, { serverSelectionTimeoutMS: 2000 });
     mongoConnected = true;
-    console.log('Connected to MongoDB.');
+    console.log('✅ Connected to MongoDB.');
   } catch (error) {
-    console.warn(`MongoDB unavailable (${error.message}). Using local JSON storage.`);
+    console.warn(`⚠️ MongoDB unavailable (${error.message}). Falling back to local storage.`);
   }
 }

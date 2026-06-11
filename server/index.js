@@ -22,6 +22,10 @@ const adminUsername = process.env.ADMIN_USERNAME || 'admin';
 const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
 const whatsappNumber = process.env.WHATSAPP_NUMBER || '919876543210';
 
+// Ensure required directories exist
+const uploadDir = path.join(__dirname, 'uploads');
+if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+
 await connectDatabase();
 
 const plants = new PlantRepository();
