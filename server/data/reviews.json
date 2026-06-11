@@ -1,0 +1,27 @@
+[
+  {
+    "name": "kavya",
+    "rating": 5,
+    "text": "worth buying",
+    "id": "c882a3b6-9e89-44f4-962a-fe136da4ebd2",
+    "createdAt": "2026-06-11T07:11:33.082Z"
+  },
+  {
+    "name": "Sravani K.",
+    "rating": 5,
+    "text": "Healthy plants, careful packing, and very kind guidance for beginners.",
+    "id": "fc7e4ee1-fe81-4d9e-bef1-9165b7b8d040"
+  },
+  {
+    "name": "Rahul M.",
+    "rating": 5,
+    "text": "The bonsai I ordered looked even better than the pictures.",
+    "id": "2cd647c0-a11c-4373-bdf6-e0953947ef6e"
+  },
+  {
+    "name": "Nithya P.",
+    "rating": 4,
+    "text": "Loved the medicinal plant collection and quick WhatsApp response.",
+    "id": "5d6888ed-23ec-48b7-9977-b923586abd52"
+  }
+]
