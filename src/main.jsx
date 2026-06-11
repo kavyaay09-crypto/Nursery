@@ -5,7 +5,7 @@ import logo from './assets/manikanta-logo.svg';
 import plantFallback from './assets/plant-fallback.svg';
 import './styles.css';
 
-const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3001' : window.location.origin);
+const API_URL = import.meta.env.VITE_API_URL || '';
 const availabilityOptions = ['All', 'Available', 'Limited Stock', 'Out of Stock'];
 
 function api(path, options = {}) {
@@ -59,7 +59,7 @@ function App() {
       setPlants(data);
     } catch (err) {
       console.error('Failed to load plants:', err);
-      setError('Unable to load our plant collection. Please check your connection.');
+      setError(`Unable to load collection: ${err.message}. Please check if the server is running.`);
     } finally {
       setLoading(false);
     }
